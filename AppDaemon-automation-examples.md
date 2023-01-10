@@ -1,4 +1,4 @@
-AppDAaemon Automation Examples
+# AppDAaemon Automation Examples
 
 ## Example 1 - Notify kid(s) about new "ugeplan" and about important things
 
