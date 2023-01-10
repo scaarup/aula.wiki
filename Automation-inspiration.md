@@ -1,4 +1,4 @@
-# Example 1 - get notified so your kids remember their gymclothes
+## Example 1 - get notified so your kids remember their gymclothes
 
 ```yaml
 alias: Husk idræt
