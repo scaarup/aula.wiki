@@ -1,4 +1,6 @@
-# Example 1 - Notify kid(s) about new "ugeplan" and about important things
+AppDAaemon Automation Examples
+
+## Example 1 - Notify kid(s) about new "ugeplan" and about important things
 
 This will run at set intervals (in this form, every Sunday at 10:00), as well as every time the `ugeplan` attribute changes.
 It will notify the kid (or you, if you add your device instead) about checking the schedule for next week, as well as about anything they should take special note of, e.g. if the need to present (`fremlægge`), remember something (`husk`), or prepare something (`forbered`). Additional keywords can easily be added as needed.
