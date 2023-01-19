@@ -1,3 +1,60 @@
+# Entities card with additional information
+Example:
+
+![image](https://user-images.githubusercontent.com/8055470/213455423-51858229-6cc1-4a17-b645-b9696a43c6c9.png)
+
+```yaml
+type: entities
+entities:
+  - type: conditional
+    conditions:
+      - entity: input_boolean.morn_unger
+        state: 'on'
+    row:
+      entity: sensor.hojelse_skole_emilie
+      name: SFO Emilie
+      type: custom:secondaryinfo-entity-row
+      secondary_info: >-
+        {% if state_attr("sensor.hojelse_skole_emilie", "ExitTime") |
+        regex_search('^[0-9]') -%} 
+            Gå-Hjem tid {{ state_attr('sensor.hojelse_skole_emilie', 'exitTime')
+        }}<br> {%- endif %}
+
+
+         {% if state_attr("sensor.hojelse_skole_emilie",
+        "selfDeciderStartTime") | regex_search('^[0-9]') -%} Selvbestemmer fra
+        {{ state_attr('sensor.hojelse_skole_emilie', 'selfDeciderStartTime') }}
+        til {{ state_attr('sensor.hojelse_skole_emilie', 'selfDeciderEndTime')
+        }} {%- endif %}
+  - type: conditional
+    conditions:
+      - entity: input_boolean.morn_unger
+        state: 'on'
+    row:
+      entity: sensor.hojelse_skole_rasmus
+      name: SFO Rasmus
+      type: custom:secondaryinfo-entity-row
+      secondary_info: >-
+        {% if state_attr("sensor.hojelse_skole_rasmus", "ExitTime") |
+        regex_search('^[0-9]') -%} 
+            Gå-Hjem tid {{ state_attr('sensor.hojelse_skole_rasmus', 'exitTime')
+        }}<br> {%- endif %}
+
+
+         {% if state_attr("sensor.hojelse_skole_rasmus",
+        "selfDeciderStartTime") | regex_search('^[0-9]') -%} Selvbestemmer fra
+        {{ state_attr('sensor.hojelse_skole_rasmus', 'selfDeciderStartTime') }}
+        til {{ state_attr('sensor.hojelse_skole_rasmus', 'selfDeciderEndTime')
+        }} {%- endif %}
+header:
+  type: picture
+  image: local/aula.png
+  tap_action:
+    action: none
+  hold_action:
+    action: none
+````
+
 # Display ugeplaner/ugenoter
 
   ```yaml
