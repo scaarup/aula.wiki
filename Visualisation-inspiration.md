@@ -6,16 +6,11 @@ Example:
 ```yaml
 type: entities
 entities:
-  - type: conditional
-    conditions:
-      - entity: input_boolean.morn_unger
-        state: 'on'
-    row:
-      entity: sensor.hojelse_skole_emilie
+    - entity: sensor.hojelse_skole_emilie
       name: SFO Emilie
       type: custom:secondaryinfo-entity-row
       secondary_info: >-
-        {% if state_attr("sensor.hojelse_skole_emilie", "ExitTime") |
+        {% if state_attr("sensor.hojelse_skole_emilie", "exitTime") |
         regex_search('^[0-9]') -%} 
             Gå-Hjem tid {{ state_attr('sensor.hojelse_skole_emilie', 'exitTime')
         }}<br> {%- endif %}
@@ -26,26 +21,7 @@ entities:
         {{ state_attr('sensor.hojelse_skole_emilie', 'selfDeciderStartTime') }}
         til {{ state_attr('sensor.hojelse_skole_emilie', 'selfDeciderEndTime')
         }} {%- endif %}
-  - type: conditional
-    conditions:
-      - entity: input_boolean.morn_unger
-        state: 'on'
-    row:
-      entity: sensor.hojelse_skole_rasmus
-      name: SFO Rasmus
-      type: custom:secondaryinfo-entity-row
-      secondary_info: >-
-        {% if state_attr("sensor.hojelse_skole_rasmus", "ExitTime") |
-        regex_search('^[0-9]') -%} 
-            Gå-Hjem tid {{ state_attr('sensor.hojelse_skole_rasmus', 'exitTime')
-        }}<br> {%- endif %}
-
-
-         {% if state_attr("sensor.hojelse_skole_rasmus",
-        "selfDeciderStartTime") | regex_search('^[0-9]') -%} Selvbestemmer fra
-        {{ state_attr('sensor.hojelse_skole_rasmus', 'selfDeciderStartTime') }}
-        til {{ state_attr('sensor.hojelse_skole_rasmus', 'selfDeciderEndTime')
-        }} {%- endif %}
+ 
 header:
   type: picture
   image: local/aula.png
