@@ -1,6 +1,7 @@
 Create an AI prompt which contains todays school schedule and the week plan, tell AI to sum up the day.
 
 Example result:
+          
           Hej Rasmus! 
 
           I dag har du følgende fag:
